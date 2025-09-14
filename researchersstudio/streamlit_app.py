@@ -7,6 +7,12 @@ import re
 import pandas as pd
 from typing import List, Dict, Any
 
+# ---------- Constants ----------
+CURRENT_YEAR = datetime.now().year
+ARXIV_START_YEAR = 1991
+DEFAULT_START_YEAR = max(CURRENT_YEAR - 5, ARXIV_START_YEAR)
+DEFAULT_END_YEAR = CURRENT_YEAR
+
 # ---------- Utilities ----------
 def sanitize_filename(name: str, maxlen: int = 120) -> str:
     name = re.sub(r"[\\/:*?\"<>|\n\r\t]", " ", name).strip()
@@ -64,18 +70,29 @@ with tab2:
         similarity_max_results = st.slider("Max similar papers", min_value=5, max_value=30, value=15, step=1)
     with col2:
         filter_by_year = st.checkbox("Filter by publication year", value=False)
-    
+
     if filter_by_year:
-        year_col1, year_col2 = st.columns(2)
-        with year_col1:
-            start_year = st.number_input("Start year", min_value=1991, max_value=2025, value=2020, step=1)
-        with year_col2:
-            end_year = st.number_input("End year", min_value=1991, max_value=2025, value=2025, step=1)
+        start_year_col, end_year_col = st.columns(2)
+        with start_year_col:
+            start_year = st.number_input(
+                "Start year",
+                min_value=ARXIV_START_YEAR,
+                max_value=CURRENT_YEAR,
+                value=DEFAULT_START_YEAR,
+                step=1
+            )
+        with end_year_col:
+            end_year = st.number_input(
+                "End year",
+                min_value=ARXIV_START_YEAR,
+                max_value=CURRENT_YEAR,
+                value=DEFAULT_END_YEAR,
+                step=1
+            )
     
     if st.button("Find Similar Papers"):
         if paper_input.strip():
             # Extract paper ID from URL or use as-is
-            import re
             paper_id_match = re.search(r'(\d{4}\.\d{4,5})', paper_input)
             if paper_id_match:
                 paper_id = paper_id_match.group(1)
@@ -96,10 +113,14 @@ with tab2:
                     st.markdown(f"**[View Original PDF]({original_paper.pdf_url})**")
                     
                     # Extract keywords from title and summary
-                    import re
-                    title_words = re.findall(r'\b\w{4,}\b', original_paper.title.lower())
-                    summary_words = re.findall(r'\b\w{5,}\b', original_paper.summary.lower())
-                    
+                    TITLE_WORD_MINLEN = 4
+                    SUMMARY_WORD_MINLEN = 5
+                    SUMMARY_WORDS_TO_USE = 10
+                    MAX_KEYWORDS = 8
+                    MAX_SIMILARITY_CATEGORIES = 3
+
+                    title_words = re.findall(rf'\b\w{{{TITLE_WORD_MINLEN},}}\b', original_paper.title.lower())
+                    summary_words = re.findall(rf'\b\w{{{SUMMARY_WORD_MINLEN},}}\b', original_paper.summary.lower())
                     # Common stop words to exclude
                     stop_words = {'this', 'that', 'with', 'have', 'will', 'from', 'they', 'been', 'were', 
                                  'said', 'each', 'which', 'their', 'time', 'would', 'about', 'these', 
@@ -107,16 +128,20 @@ with tab2:
                                  'also', 'back', 'after', 'work', 'well', 'year', 'years', 'where', 'much',
                                  'such', 'many', 'show', 'paper', 'approach', 'method', 'methods', 'results',
                                  'using', 'used', 'based', 'propose', 'proposed', 'present', 'presented'}
-                    
-                    # Get unique keywords
-                    keywords = list(set([w for w in title_words + summary_words[:10] if w not in stop_words and len(w) > 3]))[:8]
-                    
+
+                    # Select words from summary
+                    summary_words_selected = summary_words[:SUMMARY_WORDS_TO_USE]
+                    # Combine and filter keywords
+                    combined_words = title_words + summary_words_selected
+                    filtered_keywords = [w for w in combined_words if w not in stop_words and len(w) > 3]
+                    keywords = list(set(filtered_keywords))[:MAX_KEYWORDS]
+
                     # Build similarity search query
                     similarity_query = ' OR '.join([f'"{word}"' for word in keywords])
-                    
+
                     # Use same categories as original paper for better relevance
-                    similarity_categories = list(original_paper.categories)[:3] if original_paper.categories else []
-                    
+                    similarity_categories = list(original_paper.categories)[:MAX_SIMILARITY_CATEGORIES] if original_paper.categories else []
+
                     year_filter_text = f" (filtered to {start_year}-{end_year})" if filter_by_year else ""
                     st.markdown(f"#### 🔎 Searching for papers similar to keywords: {', '.join(keywords)}{year_filter_text}")
                     

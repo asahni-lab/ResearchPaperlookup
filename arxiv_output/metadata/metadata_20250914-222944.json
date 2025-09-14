@@ -1,0 +1,283 @@
+[
+  {
+    "entry_id": "http://arxiv.org/abs/2509.06921v1",
+    "short_id": "2509.06921v1",
+    "title": "Neuro-Symbolic AI for Cybersecurity: State of the Art, Challenges, and Opportunities",
+    "authors": [
+      "Safayat Bin Hakim",
+      "Muhammad Adil",
+      "Alvaro Velasquez",
+      "Shouhuai Xu",
+      "Houbing Herbert Song"
+    ],
+    "published": "2025-09-08T17:33:59+00:00",
+    "updated": "2025-09-08T17:33:59+00:00",
+    "summary": "Traditional Artificial Intelligence (AI) approaches in cybersecurity exhibit\nfundamental limitations: inadequate conceptual grounding leading to\nnon-robustness against novel attacks; limited instructibility impeding\nanalyst-guided adaptation; and misalignment with cybersecurity objectives.\nNeuro-Symbolic (NeSy) AI has emerged with the potential to revolutionize\ncybersecurity AI. However, there is no systematic understanding of this\nemerging approach. These hybrid systems address critical cybersecurity\nchallenges by combining neural pattern recognition with symbolic reasoning,\nenabling enhanced threat understanding while introducing concerning autonomous\noffensive capabilities that reshape threat landscapes. In this survey, we\nsystematically characterize this field by analyzing 127 publications spanning\n2019-July 2025. We introduce a Grounding-Instructibility-Alignment (G-I-A)\nframework to evaluate these systems, focusing on both cyber defense and cyber\noffense across network security, malware analysis, and cyber operations. Our\nanalysis shows advantages of multi-agent NeSy architectures and identifies\ncritical implementation challenges including standardization gaps,\ncomputational complexity, and human-AI collaboration requirements that\nconstrain deployment. We show that causal reasoning integration is the most\ntransformative advancement, enabling proactive defense beyond correlation-based\napproaches. Our findings highlight dual-use implications where autonomous\nsystems demonstrate substantial capabilities in zero-day exploitation while\nachieving significant cost reductions, altering threat dynamics. We provide\ninsights and future research directions, emphasizing the urgent need for\ncommunity-driven standardization frameworks and responsible development\npractices that ensure advancement serves defensive cybersecurity objectives\nwhile maintaining societal alignment.",
+    "primary_category": "cs.CR",
+    "categories": [
+      "cs.CR",
+      "cs.AI"
+    ],
+    "comment": null,
+    "journal_ref": null,
+    "doi": null,
+    "pdf_url": "http://arxiv.org/pdf/2509.06921v1",
+    "links": [
+      "http://arxiv.org/abs/2509.06921v1",
+      "http://arxiv.org/pdf/2509.06921v1"
+    ]
+  },
+  {
+    "entry_id": "http://arxiv.org/abs/2509.06548v2",
+    "short_id": "2509.06548v2",
+    "title": "Signal-Based Malware Classification Using 1D CNNs",
+    "authors": [
+      "Jack Wilkie",
+      "Hanan Hindy",
+      "Ivan Andonovic",
+      "Christos Tachtatzis",
+      "Robert Atkinson"
+    ],
+    "published": "2025-09-08T11:03:48+00:00",
+    "updated": "2025-09-09T14:05:45+00:00",
+    "summary": "Malware classification is a contemporary and ongoing challenge in\ncyber-security: modern obfuscation techniques are able to evade traditional\nstatic analysis, while dynamic analysis is too resource intensive to be\ndeployed at a large scale. One prominent line of research addresses these\nlimitations by converting malware binaries into 2D images by heuristically\nreshaping them into a 2D grid before resizing using Lanczos resampling. These\nimages can then be classified based on their textural information using\ncomputer vision approaches. While this approach can detect obfuscated malware\nmore effectively than static analysis, the process of converting files into 2D\nimages results in significant information loss due to both quantisation noise,\ncaused by rounding to integer pixel values, and the introduction of 2D\ndependencies which do not exist in the original data. This loss of signal\nlimits the classification performance of the downstream model. This work\naddresses these weaknesses by instead resizing the files into 1D signals which\navoids the need for heuristic reshaping, and additionally these signals do not\nsuffer from quantisation noise due to being stored in a floating-point format.\nIt is shown that existing 2D CNN architectures can be readily adapted to\nclassify these 1D signals for improved performance. Furthermore, a bespoke 1D\nconvolutional neural network, based on the ResNet architecture and\nsqueeze-and-excitation layers, was developed to classify these signals and\nevaluated on the MalNet dataset. It was found to achieve state-of-the-art\nperformance on binary, type, and family level classification with F1 scores of\n0.874, 0.503, and 0.507, respectively, paving the way for future models to\noperate on the proposed signal modality.",
+    "primary_category": "cs.CR",
+    "categories": [
+      "cs.CR",
+      "cs.AI",
+      "cs.CV",
+      "cs.LG",
+      "I.2.6; K.6.5"
+    ],
+    "comment": "Accepted for publication in Springer Cybersecurity (2025)",
+    "journal_ref": null,
+    "doi": null,
+    "pdf_url": "http://arxiv.org/pdf/2509.06548v2",
+    "links": [
+      "http://arxiv.org/abs/2509.06548v2",
+      "http://arxiv.org/pdf/2509.06548v2"
+    ]
+  },
+  {
+    "entry_id": "http://arxiv.org/abs/2509.04091v2",
+    "short_id": "2509.04091v2",
+    "title": "Revisiting Third-Party Library Detection: A Ground Truth Dataset and Its Implications Across Security Tasks",
+    "authors": [
+      "Jintao Gu",
+      "Haolang Lu",
+      "Guoshun Nan",
+      "Yihan Lin",
+      "Kun Wang",
+      "Yuchun Guo",
+      "Yigui Cao",
+      "Yang Liu"
+    ],
+    "published": "2025-09-04T10:48:02+00:00",
+    "updated": "2025-09-05T10:34:25+00:00",
+    "summary": "Accurate detection of third-party libraries (TPLs) is fundamental to Android\nsecurity, supporting vulnerability tracking, malware detection, and supply\nchain auditing. Despite many proposed tools, their real-world effectiveness\nremains unclear. We present the first large-scale empirical study of ten\nstate-of-the-art TPL detection techniques across over 6,000 apps, enabled by a\nnew ground truth dataset with precise version-level annotations for both remote\nand local dependencies. Our evaluation exposes tool fragility to R8-era\ntransformations, weak version discrimination, inaccurate correspondence of\ncandidate libraries, difficulty in generalizing similarity thresholds, and\nprohibitive runtime/memory overheads at scale. Beyond tool assessment, we\nfurther analyze how TPLs shape downstream tasks, including vulnerability\nanalysis, malware detection, secret leakage assessment, and LLM-based\nevaluation. From this perspective, our study provides concrete insights into\nhow TPL characteristics affect these tasks and informs future improvements in\nsecurity analysis.",
+    "primary_category": "cs.CR",
+    "categories": [
+      "cs.CR",
+      "68M25",
+      "K.6.5; D.2.7"
+    ],
+    "comment": "20pages, 7figures",
+    "journal_ref": null,
+    "doi": null,
+    "pdf_url": "http://arxiv.org/pdf/2509.04091v2",
+    "links": [
+      "http://arxiv.org/abs/2509.04091v2",
+      "http://arxiv.org/pdf/2509.04091v2"
+    ]
+  },
+  {
+    "entry_id": "http://arxiv.org/abs/2509.05370v1",
+    "short_id": "2509.05370v1",
+    "title": "Quantum AI Algorithm Development for Enhanced Cybersecurity: A Hybrid Approach to Malware Detection",
+    "authors": [
+      "Tanya Joshi",
+      "Krishnendu Guha"
+    ],
+    "published": "2025-09-04T09:28:05+00:00",
+    "updated": "2025-09-04T09:28:05+00:00",
+    "summary": "This study explores the application of quantum machine learning (QML)\nalgorithms to enhance cybersecurity threat detection, particularly in the\nclassification of malware and intrusion detection within high-dimensional\ndatasets. Classical machine learning approaches encounter limitations when\ndealing with intricate, obfuscated malware patterns and extensive network\nintrusion data. To address these challenges, we implement and evaluate various\nQML algorithms, including Quantum Neural Networks (QNN), Quantum Support Vector\nMachines (QSVM), and hybrid Quantum Convolutional Neural Networks (QCNN) for\nmalware detection tasks. Our experimental analysis utilized two datasets: the\nIntrusion dataset, comprising 150 samples with 56 memory-based features derived\nfrom Volatility framework analysis, and the ObfuscatedMalMem2022 dataset,\ncontaining 58,596 samples with 57 features representing benign and malicious\nsoftware. Remarkably, our QML methods demonstrated superior performance\ncompared to classical approaches, achieving accuracies of 95% for QNN and 94%\nfor QSVM. These quantum-enhanced methods leveraged quantum superposition and\nentanglement principles to accurately identify complex patterns within highly\nobfuscated malware samples that were imperceptible to classical methods. To\nfurther advance malware analysis, we propose a novel real-time malware analysis\nframework that incorporates Quantum Feature Extraction using Quantum Fourier\nTransform, Quantum Feature Maps, and Classification using Variational Quantum\nCircuits. This system integrates explainable AI methods, including GradCAM++\nand ScoreCAM algorithms, to provide interpretable insights into the quantum\ndecision-making processes.",
+    "primary_category": "cs.CR",
+    "categories": [
+      "cs.CR",
+      "cs.ET"
+    ],
+    "comment": "10 pages",
+    "journal_ref": null,
+    "doi": null,
+    "pdf_url": "http://arxiv.org/pdf/2509.05370v1",
+    "links": [
+      "http://arxiv.org/abs/2509.05370v1",
+      "http://arxiv.org/pdf/2509.05370v1"
+    ]
+  },
+  {
+    "entry_id": "http://arxiv.org/abs/2509.03807v1",
+    "short_id": "2509.03807v1",
+    "title": "BIDO: A Unified Approach to Address Obfuscation and Concept Drift Challenges in Image-based Malware Detection",
+    "authors": [
+      "Junhui Li",
+      "Chengbin Feng",
+      "Zhiwei Yang",
+      "Qi Mo",
+      "Wei Wang"
+    ],
+    "published": "2025-09-04T01:48:03+00:00",
+    "updated": "2025-09-04T01:48:03+00:00",
+    "summary": "To identify malicious Android applications, various malware detection\ntechniques have been proposed. Among them, image-based approaches are\nconsidered potential alternatives due to their efficiency and scalability.\nRecent studies have reported that these approaches suffer significant\nperformance declines when confronted with obfuscation or concept drift.\nHowever, existing solutions often treat these two challenges as different\nproblems, offering independent solutions. These techniques overlook the fact\nthat both challenges share a common statistical root, out-of-distribution, and\nresearch from this perspective remains limited. In response, we propose BIDO, a\nhybrid image-based malware detector designed to enhance robustness against both\nobfuscation and concept drift simultaneously. Specifically, to improve the\ndiscriminative power of image features, we introduce a local feature selection\nmodule that identifies informative subregions within malware images. Second, to\nenhance feature robustness, we model pairwise cross-modal dependencies in an\nouter product space, enabling the extraction of stable co-occurrence patterns.\nThird, to ensure feature compactness, we design a learnable metric that pulls\nsamples with identical labels closer while pushing apart those with different\nlabels, regardless of obfuscation or concept drift. Extensive experiments on\nthe real-world datasets demonstrate that BIDO significantly outperforms\nexisting baselines, achieving higher robustness against both concept drift and\nobfuscation. The source code is available at:\nhttps://github.com/whatishope/BIDO/.",
+    "primary_category": "cs.CR",
+    "categories": [
+      "cs.CR",
+      "cs.SE"
+    ],
+    "comment": null,
+    "journal_ref": null,
+    "doi": null,
+    "pdf_url": "http://arxiv.org/pdf/2509.03807v1",
+    "links": [
+      "http://arxiv.org/abs/2509.03807v1",
+      "http://arxiv.org/pdf/2509.03807v1"
+    ]
+  },
+  {
+    "entry_id": "http://arxiv.org/abs/2509.03442v1",
+    "short_id": "2509.03442v1",
+    "title": "Evaluating Diverse Feature Extraction Techniques of Multifaceted IoT Malware Analysis: A Survey",
+    "authors": [
+      "Zhuoyun Qian",
+      "Hongyi Miao",
+      "Yili Jiang",
+      "Qin Hu",
+      "Jiaqi Huang",
+      "Cheng Zhang",
+      "Fangtian Zhong"
+    ],
+    "published": "2025-09-03T16:10:35+00:00",
+    "updated": "2025-09-03T16:10:35+00:00",
+    "summary": "As IoT devices continue to proliferate, their reliability is increasingly\nconstrained by security concerns. In response, researchers have developed\ndiverse malware analysis techniques to detect and classify IoT malware. These\ntechniques typically rely on extracting features at different levels from IoT\napplications, giving rise to a wide range of feature extraction methods.\nHowever, current approaches still face significant challenges when applied in\npractice. This survey provides a comprehensive review of feature extraction\ntechniques for IoT malware analysis from multiple perspectives. We first\nexamine static and dynamic feature extraction methods, followed by hybrid\napproaches. We then explore feature representation strategies based on graph\nlearning. Finally, we compare the strengths and limitations of existing\ntechniques, highlight open challenges, and outline promising directions for\nfuture research.",
+    "primary_category": "cs.CR",
+    "categories": [
+      "cs.CR"
+    ],
+    "comment": null,
+    "journal_ref": null,
+    "doi": null,
+    "pdf_url": "http://arxiv.org/pdf/2509.03442v1",
+    "links": [
+      "http://arxiv.org/abs/2509.03442v1",
+      "http://arxiv.org/pdf/2509.03442v1"
+    ]
+  },
+  {
+    "entry_id": "http://arxiv.org/abs/2509.02113v1",
+    "short_id": "2509.02113v1",
+    "title": "HiGraph: A Large-Scale Hierarchical Graph Dataset for Malware Analysis",
+    "authors": [
+      "Han Chen",
+      "Hanchen Wang",
+      "Hongmei Chen",
+      "Ying Zhang",
+      "Lu Qin",
+      "Wenjie Zhang"
+    ],
+    "published": "2025-09-02T09:10:52+00:00",
+    "updated": "2025-09-02T09:10:52+00:00",
+    "summary": "The advancement of graph-based malware analysis is critically limited by the\nabsence of large-scale datasets that capture the inherent hierarchical\nstructure of software. Existing methods often oversimplify programs into single\nlevel graphs, failing to model the crucial semantic relationship between\nhigh-level functional interactions and low-level instruction logic. To bridge\nthis gap, we introduce \\dataset, the largest public hierarchical graph dataset\nfor malware analysis, comprising over \\textbf{200M} Control Flow Graphs (CFGs)\nnested within \\textbf{595K} Function Call Graphs (FCGs). This two-level\nrepresentation preserves structural semantics essential for building robust\ndetectors resilient to code obfuscation and malware evolution. We demonstrate\nHiGraph's utility through a large-scale analysis that reveals distinct\nstructural properties of benign and malicious software, establishing it as a\nfoundational benchmark for the community. The dataset and tools are publicly\navailable at https://higraph.org.",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CR",
+      "cs.SI"
+    ],
+    "comment": null,
+    "journal_ref": null,
+    "doi": null,
+    "pdf_url": "http://arxiv.org/pdf/2509.02113v1",
+    "links": [
+      "http://arxiv.org/abs/2509.02113v1",
+      "http://arxiv.org/pdf/2509.02113v1"
+    ]
+  },
+  {
+    "entry_id": "http://arxiv.org/abs/2509.05331v1",
+    "short_id": "2509.05331v1",
+    "title": "ForensicsData: A Digital Forensics Dataset for Large Language Models",
+    "authors": [
+      "Youssef Chakir",
+      "Iyad Lahsen-Cherif"
+    ],
+    "published": "2025-08-31T19:58:24+00:00",
+    "updated": "2025-08-31T19:58:24+00:00",
+    "summary": "The growing complexity of cyber incidents presents significant challenges for\ndigital forensic investigators, especially in evidence collection and analysis.\nPublic resources are still limited because of ethical, legal, and privacy\nconcerns, even though realistic datasets are necessary to support research and\ntool developments. To address this gap, we introduce ForensicsData, an\nextensive Question-Context-Answer (Q-C-A) dataset sourced from actual malware\nanalysis reports. It consists of more than 5,000 Q-C-A triplets. A unique\nworkflow was used to create the dataset, which extracts structured data, uses\nlarge language models (LLMs) to transform it into Q-C-A format, and then uses a\nspecialized evaluation process to confirm its quality. Among the models\nevaluated, Gemini 2 Flash demonstrated the best performance in aligning\ngenerated content with forensic terminology. ForensicsData aims to advance\ndigital forensics by enabling reproducible experiments and fostering\ncollaboration within the research community.",
+    "primary_category": "cs.CR",
+    "categories": [
+      "cs.CR",
+      "cs.AI",
+      "cs.CL"
+    ],
+    "comment": "Accepted to WiMob 2025 (21st International Conference on Wireless and\n  Mobile Computing, Networking and Communications), Marrakesh, Morocco, Oct\n  20-22, 2025. 6 pages, 5 figures, 5 tables. IEEEtran conference format",
+    "journal_ref": null,
+    "doi": null,
+    "pdf_url": "http://arxiv.org/pdf/2509.05331v1",
+    "links": [
+      "http://arxiv.org/abs/2509.05331v1",
+      "http://arxiv.org/pdf/2509.05331v1"
+    ]
+  },
+  {
+    "entry_id": "http://arxiv.org/abs/2509.00476v1",
+    "short_id": "2509.00476v1",
+    "title": "Cross-Domain Malware Detection via Probability-Level Fusion of Lightweight Gradient Boosting Models",
+    "authors": [
+      "Omar Khalid Ali Mohamed"
+    ],
+    "published": "2025-08-30T12:18:13+00:00",
+    "updated": "2025-08-30T12:18:13+00:00",
+    "summary": "The escalating sophistication of malware necessitates robust detection\nmechanisms that generalize across diverse data sources. Traditional\nsingle-dataset models struggle with cross-domain generalization and often incur\nhigh computational costs. This paper presents a novel, lightweight framework\nfor malware detection that employs probability-level fusion across three\ndistinct datasets: EMBER (static features), API Call Sequences (behavioral\nfeatures), and CIC Obfuscated Memory (memory patterns). Our method trains\nindividual LightGBM classifiers on each dataset, selects top predictive\nfeatures to ensure efficiency, and fuses their prediction probabilities using\noptimized weights determined via grid search. Extensive experiments demonstrate\nthat our fusion approach achieves a macro F1-score of 0.823 on a cross-domain\nvalidation set, significantly outperforming individual models and providing\nsuperior generalization. The framework maintains low computational overhead,\nmaking it suitable for real-time deployment, and all code and data are provided\nfor full reproducibility.",
+    "primary_category": "cs.CR",
+    "categories": [
+      "cs.CR",
+      "cs.AI",
+      "68T10 (Primary) 68T05, 68M25 (Secondary)",
+      "I.2.6; I.5.2; K.6.5"
+    ],
+    "comment": "5 pages, 3 figures, 3 tables. Conference-style formatting (IEEEtran)",
+    "journal_ref": null,
+    "doi": null,
+    "pdf_url": "http://arxiv.org/pdf/2509.00476v1",
+    "links": [
+      "http://arxiv.org/abs/2509.00476v1",
+      "http://arxiv.org/pdf/2509.00476v1"
+    ]
+  },
+  {
+    "entry_id": "http://arxiv.org/abs/2509.00124v1",
+    "short_id": "2509.00124v1",
+    "title": "A Whole New World: Creating a Parallel-Poisoned Web Only AI-Agents Can See",
+    "authors": [
+      "Shaked Zychlinski"
+    ],
+    "published": "2025-08-29T08:14:52+00:00",
+    "updated": "2025-08-29T08:14:52+00:00",
+    "summary": "This paper introduces a novel attack vector that leverages website cloaking\ntechniques to compromise autonomous web-browsing agents powered by Large\nLanguage Models (LLMs). As these agents become more prevalent, their unique and\noften homogenous digital fingerprints - comprising browser attributes,\nautomation framework signatures, and network characteristics - create a new,\ndistinguishable class of web traffic. The attack exploits this\nfingerprintability. A malicious website can identify an incoming request as\noriginating from an AI agent and dynamically serve a different, \"cloaked\"\nversion of its content. While human users see a benign webpage, the agent is\npresented with a visually identical page embedded with hidden, malicious\ninstructions, such as indirect prompt injections. This mechanism allows\nadversaries to hijack agent behavior, leading to data exfiltration, malware\nexecution, or misinformation propagation, all while remaining completely\ninvisible to human users and conventional security crawlers. This work\nformalizes the threat model, details the mechanics of agent fingerprinting and\ncloaking, and discusses the profound security implications for the future of\nagentic AI, highlighting the urgent need for robust defenses against this\nstealthy and scalable attack.",
+    "primary_category": "cs.CR",
+    "categories": [
+      "cs.CR",
+      "cs.AI",
+      "cs.CY"
+    ],
+    "comment": "10 pages, 1 figure",
+    "journal_ref": null,
+    "doi": null,
+    "pdf_url": "http://arxiv.org/pdf/2509.00124v1",
+    "links": [
+      "http://arxiv.org/abs/2509.00124v1",
+      "http://arxiv.org/pdf/2509.00124v1"
+    ]
+  }
+]

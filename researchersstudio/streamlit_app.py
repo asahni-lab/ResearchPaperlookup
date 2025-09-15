@@ -483,3 +483,4 @@ with tab1:
                 st.info(f"PDFs saved in: `{pdf_dir.resolve()}`")
         else:
             st.info("Select at least one paper to save metadata or download PDFs.")
+# This is the end of the file.

@@ -1,0 +1,11 @@
+[
+  {
+    "timestamp": "2025-10-06T15:03:19.203254",
+    "original": "60.000 kg",
+    "converted": "132.277 lbs",
+    "from_unit": "kg",
+    "to_unit": "lbs",
+    "original_value": 60.0,
+    "converted_value": 132.27746521102665
+  }
+]

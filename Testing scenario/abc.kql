@@ -1,0 +1,33 @@
+let _customer = '6ac0ba9f-f8fa-4bec-9137-6d9a10b5a623';
+let _filter = 'yes';
+let _oid = '';
+macro-expand WcdScrubbedData as X
+(
+    X.GenericEtwEvents
+| where ReportTime > ago(7d)
+| where iff(_filter == "yes", OrgId == _customer, OrgId in (_oid))
+| where RuleName == "WDAV state"
+| extend EventPropertiesAsJson = parse_json(EventPropertiesAsJson)
+| extend EtwEngineVersion = tostring(EventPropertiesAsJson.EngineVersion.PropertyValue)
+| extend EtwPlatformVersion = tostring(EventPropertiesAsJson.MoCampVersion.PropertyValue)
+| extend EtwSignatureVersion = tostring(EventPropertiesAsJson.AVSigVersion.PropertyValue)
+| extend EtwEngineLastUpdateTimeStr = tostring(EventPropertiesAsJson.EngineLastUpdateTime.PropertyValue)
+| extend EtwPlatformLastUpdateTimeStr = tostring(EventPropertiesAsJson.MoCampLastUpdateTime.PropertyValue)
+| extend EtwSigLastUpdateTimeStr = tostring(EventPropertiesAsJson.AVSigLastUpdateTime.PropertyValue)
+| extend EtwEngineLastUpdateTime = todatetime(EtwEngineLastUpdateTimeStr)
+| extend EtwPlatformLastUpdateTime = todatetime(EtwPlatformLastUpdateTimeStr)
+| extend EtwSigLastUpdateTime = todatetime(EtwSigLastUpdateTimeStr)
+| where isnotempty(EtwEngineVersion)
+| summarize arg_max(ReportTime, *) by MachineId
+| extend EngineOutdated = iff(EtwEngineLastUpdateTime < ago(30d), "Yes", "No")
+| extend PlatformOutdated = iff(EtwPlatformLastUpdateTime < ago(30d), "Yes", "No")
+| extend SignatureOutdated = iff(EtwSigLastUpdateTime < ago(7d), "Yes", "No")
+| project OrgId, MachineId, ReportTime, ReportArrivalTimeUtc, 
+          EtwEngineVersion, EtwPlatformVersion, EtwSignatureVersion, 
+          EtwEngineLastUpdateTime, EtwPlatformLastUpdateTime, EtwSigLastUpdateTime,
+          EngineOutdated, PlatformOutdated, SignatureOutdated
+)
+| summarize 
+    EngineOutdatedCount = countif(EngineOutdated == "Yes"),
+    PlatformOutdatedCount = countif(PlatformOutdated == "Yes"),
+    SignatureOutdatedCount = countif(SignatureOutdated == "Yes")
